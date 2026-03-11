@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Página de Naturaleza</title>
+    <style>
+        /* Reset básico */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5dc; /* beige claro */
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Estilo para el header (carrusel) */
+        header {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            overflow: hidden;
+        }
+
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+
+        .slide.active {
+            opacity: 1;
+            z-index: 1;
+        }
+
+        /* Opciones para las imágenes del carrusel */
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Controles del carrusel */
+        .controls {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            transform: translateY(-50%);
+            padding: 0 20px;
+            box-sizing: border-box;
+        }
+
+        .controls button {
+            background-color: rgba(0,0,0,0.3);
+            border: none;
+            color: white;
+            padding: 10px;
+            cursor: pointer;
+            border-radius: 50%;
+            font-size: 18px;
+            transition: background-color 0.3s;
+        }
+
+        .controls button:hover {
+            background-color: rgba(0,0,0,0.6);
+        }
+
+        /* Estilo para el body */
+        main {
+            flex: 1;
+            background-color: #f5f5dc; /* beige */
+            padding: 20px;
+        }
+
+        /* Estilo para el footer */
+        footer {
+            background-color: #6b8e23; /* verde olivo */
+            color: white;
+            text-align: center;
+            padding: 15px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="slide active">
+            <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?ixlib=rb-4.0.1&auto=format&fit=crop&w=1600&q=80" alt="Naturaleza 1"/>
+        </div>
+        <div class="slide">
+            <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?ixlib=rb-4.0.1&auto=format&fit=crop&w=1600&q=80" alt="Naturaleza 2"/>
+        </div>
+        <div class="slide">
+            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-4.0.1&auto=format&fit=crop&w=1600&q=80" alt="Naturaleza 3"/>
+        </div>
+        <!-- Controles -->
+        <div class="controls">
+            <button id="prev" aria-label="Anterior">&#10094;</button>
+            <button id="next" aria-label="Siguiente">&#10095;</button>
+        </div>
+    </header>
+
+    <main>
+        <h1>Bienvenido a mi primera página </h1>
+        <p>Este es una pagina que da vibras de paz y armonia, con este carrusel quela imaganes hacen buen match con la paleta de colores... </p>
+    </main>
+
+    <footer>
+        <p>Edwin Reyes Herrera</p>
+    </footer>
+
+    <script>
+        // Script para el carrusel
+        const slides = document.querySelectorAll('.slide');
+        const prevBtn = document.getElementById('prev');
+        const nextBtn = document.getElementById('next');
+        let currentIndex = 0;
+
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.classList.toggle('active', i === index);
+            });
+        }
+
+        prevBtn.addEventListener('click', () => {
+            currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+            showSlide(currentIndex);
+        });
+
+        nextBtn.addEventListener('click', () => {
+            currentIndex = (currentIndex + 1) % slides.length;
+            showSlide(currentIndex);
+        });
+
+        // Opcional: auto deslizar cada 5 segundos
+        setInterval(() => {
+            currentIndex = (currentIndex + 1) % slides.length;
+            showSlide(currentIndex);
+        }, 5000);
+    </script>
+
+</body>
+</html>
